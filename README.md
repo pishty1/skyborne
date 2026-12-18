@@ -4,7 +4,7 @@ A standalone Meta Quest game built with Unity and OpenXR. You arrive as a detect
 
 ![The opening drive into town](Docs/drive-opening.png)
 
-[Run in Unity or build for Quest](#run-or-rebuild)
+[Download Skyborne.apk for Quest](https://github.com/pishty1/skyborne/releases/latest/download/Skyborne.apk) · [Installation instructions and checksum](https://github.com/pishty1/skyborne/releases/latest) · [Run in Unity or build for Quest](#run-or-rebuild)
 
 ## The road into town
 
@@ -63,10 +63,10 @@ Your sighting notes remember the last three different birds you rode. Compare th
 
 ## Install
 
-For the local 1.25.0 headset build, enable developer mode on the Quest, connect it over USB, and allow USB debugging. With Android platform tools available, run this command from the project directory.
+Download [Skyborne.apk](https://github.com/pishty1/skyborne/releases/latest/download/Skyborne.apk), enable developer mode on the Quest, connect it over USB, and allow USB debugging. With Android platform tools available, run this command from your download folder.
 
 ```sh
-adb install -r Builds/QA/Skyborne.apk
+adb install -r Skyborne.apk
 ```
 
 Open **Skyborne** from **Unknown Sources** in the headset's app library. The package identifier is `com.skyborne.flock`.
@@ -75,7 +75,7 @@ Open **Skyborne** from **Unknown Sources** in the headset's app library. The pac
 
 Open this folder in Unity **6000.3.28f1**. Open `Assets/Scenes/Skyborne.unity` and press Play for the desktop controls. The scene creates the flock, landscape, and riding camera when Play starts.
 
-Install Android Build Support with its SDK, NDK, and OpenJDK for that editor version. For a local headset test, choose **Skyborne → Build Quest QA APK**, then follow the install command above. This uses the workstation’s debug certificate. A headset running the original 1.9 sideload can update in place when the QA build uses that original certificate.
+Install Android Build Support with its SDK, NDK, and OpenJDK for that editor version. For a local headset test, choose **Skyborne → Build Quest QA APK**, then run `adb install -r Builds/QA/Skyborne.apk` from the project directory. This uses the workstation’s debug certificate. A headset running the original 1.9 sideload can update in place when the QA build uses that original certificate.
 
 With the QA build installed and one Quest connected, run `python3 Tests/quest_startup.py asleep` to check the sleep/wake cold start. Use `awake` to check a normal launch. Each check restarts Skyborne, waits for the opening scene and OpenXR focus, checks Android for a crash or input timeout, then closes the app and restores the headset’s wake state.
 
